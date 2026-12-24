@@ -89,7 +89,7 @@ export default async function DashboardPage({
 
               return (
                 <Link
-                  href={`/challenges/${challenge.id}`}
+                  href={"/challenges/" + challenge.id}
                   className="challenge-card"
                   key={challenge.id}
                 >
