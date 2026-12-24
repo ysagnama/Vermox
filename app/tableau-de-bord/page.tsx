@@ -4,9 +4,11 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 function money(value: number, currency: string) {
-  return `${new Intl.NumberFormat("fr-FR", {
+  const formatted = new Intl.NumberFormat("fr-FR", {
     maximumFractionDigits: 0,
-  }).format(value)} ${currency}`;
+  }).format(value);
+
+  return formatted + " " + currency;
 }
 
 export default async function DashboardPage({
